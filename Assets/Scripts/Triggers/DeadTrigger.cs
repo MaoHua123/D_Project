@@ -1,5 +1,4 @@
-﻿using System;
-using D_Progect.Player;
+﻿using D_Project.Player;
 using UnityEngine;
 
 namespace D_Project.Triggers

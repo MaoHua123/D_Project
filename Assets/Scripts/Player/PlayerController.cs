@@ -1,11 +1,12 @@
+using System;
 using D_Project.Framework;
-using D_Project.GameManager;
 using D_Project.Item;
-using Framework.EventBus;
 using UnityEngine;
 using D_Project.Panels;
+using D_Project.EntityFX;
+using D_Project.GM;
 
-namespace D_Progect.Player
+namespace D_Project.Player
 {
     public class PlayerController : MonoBehaviour
 {
@@ -37,6 +38,15 @@ namespace D_Progect.Player
 
         var gameManager = GameManager.Instance;
         Debug.Log("GameManager预加载完成");
+    }
+
+    private void OnEnable()
+    {
+        SpriteRenderer spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = Color.white;
+        }
     }
 
     private void Start()
@@ -80,6 +90,7 @@ namespace D_Progect.Player
         }
     
         currentHp -= damage;
+        HitFlash.Instance.FlashGreen(gameObject);
         hurtTimer = hurtCd;
         UpdateUI();
     

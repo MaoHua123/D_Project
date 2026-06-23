@@ -1,5 +1,6 @@
-﻿using D_Progect.Player;
-using D_Progect.SO;
+﻿using D_Project.Player;
+using D_Progect.SOScripts;
+using D_Project.EntityFX;
 using D_Project.Framework;
 using UnityEngine;
 
@@ -34,6 +35,12 @@ namespace D_Project.Item
         attackTimer = attackCd;
 
         currentHp = enemyData.maxHp;
+
+        SpriteRenderer spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = enemyData.color;
+        }
     }
     
     private void Start()
@@ -112,6 +119,7 @@ namespace D_Project.Item
         }
 
         currentHp -= damage;
+        HitFlash.Instance.FlashWhite(gameObject);
         if (currentHp <= 0)
         {
             EnemyDead();

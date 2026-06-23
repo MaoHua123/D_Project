@@ -2,7 +2,7 @@
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace D_Project.GameManager
+namespace D_Project.GM
 {
     public class GameManager : PersistentMonoSingleton<GameManager>
     {

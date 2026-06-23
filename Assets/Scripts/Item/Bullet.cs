@@ -1,5 +1,5 @@
 ﻿using D_Project.Framework;
-using D_Project.SO;
+using D_Project.SOScripts;
 using UnityEngine;
 
 namespace D_Project.Item

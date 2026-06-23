@@ -1,7 +1,5 @@
-﻿using System;
-using D_Progect.Player;
+﻿using D_Project.Player;
 using D_Project.Framework;
-using Framework.EventBus;
 using TMPro;
 using UnityEngine;
 

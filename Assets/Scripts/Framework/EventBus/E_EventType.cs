@@ -1,4 +1,4 @@
-﻿namespace Framework.EventBus
+﻿namespace D_Project.Framework
 {
     /// <summary>
     /// 事件类型 枚举
