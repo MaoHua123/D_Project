@@ -1,4 +1,5 @@
 ﻿using D_Progect.Player;
+using D_Progect.SO;
 using D_Project.Framework;
 using UnityEngine;
 
@@ -6,12 +7,8 @@ namespace D_Project.Item
 {
     public class Enemy : MonoBehaviour
 {
-    [Header("敌人移动速度")]
-    public float enemyMoveSpeed = 3f;
     [Header("近战攻击距离")]
     public float attackRange = 0.7f;
-    [Header("碰到玩家造成的伤害值")]
-    public int attackDamage = 1;
     [Header("视野最大距离")]
     public float viewRange = 12f;
     [Header("离玩家过远的自动回收距离")]
@@ -20,8 +17,13 @@ namespace D_Project.Item
     [Header("攻击间隔")]
     public float attackCd = 0.8f;
 
+    private int currentHp;
+
     private GameObject player;
     private float attackTimer;
+
+    [Header("SO配置文件")]
+    public EnemyData enemyData;
 
     //只检测玩家和障碍物
     private LayerMask mask;
@@ -30,12 +32,15 @@ namespace D_Project.Item
     {
         CachePlayer();
         attackTimer = attackCd;
+
+        currentHp = enemyData.maxHp;
     }
     
     private void Start()
     {
         mask = LayerMask.GetMask("Player", "Obstacle");
         CachePlayer();
+        currentHp = enemyData.maxHp;
     }
 
     private void Update()
@@ -78,7 +83,7 @@ namespace D_Project.Item
         if (canSeePlayer)
         {
             dirToPlayer.Normalize();
-            float moveStep = enemyMoveSpeed * Time.deltaTime;
+            float moveStep = enemyData.moveSpeed * Time.deltaTime;
             //朝玩家移动
             transform.Translate(dirToPlayer * moveStep,Space.World);
 
@@ -94,9 +99,28 @@ namespace D_Project.Item
             var playerController = player.GetComponent<PlayerController>();
             if (playerController != null)
             {
-                playerController.TakeDamage(attackDamage);
+                playerController.TakeDamage(enemyData.attackDamage);
             }
         }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (currentHp <= 0)
+        {
+            return;
+        }
+
+        currentHp -= damage;
+        if (currentHp <= 0)
+        {
+            EnemyDead();
+        }
+    }
+
+    public void EnemyDead()
+    {
+        PoolManager.Instance.PushObj(gameObject);
     }
 
     private void CachePlayer()

@@ -99,12 +99,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dd3a058172a4e0da1ed14d5082ef67c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyMoveSpeed: 3
   attackRange: 0.7
-  attackDamage: 1
   viewRange: 12
   autoRecycleDis: 15
   attackCd: 0.8
+  enemyData: {fileID: 11400000, guid: 4c983ecd51e76ac47b8daed2c4823a43, type: 2}
 --- !u!114 &8046413584292958238
 MonoBehaviour:
   m_ObjectHideFlags: 0

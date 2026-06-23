@@ -148,8 +148,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7098d08da4494717b7e6cbb1ab7fc9a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletMoveSpeed: 25
   autoRecycleTime: 2
+  bulletData: {fileID: 11400000, guid: 785ca32dc8eb32a41bd0b00bafaea461, type: 2}
 --- !u!50 &-5968671139311298011
 Rigidbody2D:
   serializedVersion: 4

@@ -1,18 +1,19 @@
 ﻿using D_Project.Framework;
+using D_Project.SO;
 using UnityEngine;
 
 namespace D_Project.Item
 {
     public class Bullet : MonoBehaviour
     {
-        [Header("子弹速度")]
-        public float bulletMoveSpeed = 15f;
         [Header("子弹射出多长时间后回收")]
         public float autoRecycleTime = 2f;
 
         private Vector2 flyDir;
         private float recycleTimer;
         private Rigidbody2D rb;
+
+        public BulletData bulletData;
 
         private void Awake()
         {
@@ -27,7 +28,7 @@ namespace D_Project.Item
 
         private void Update()
         {
-            rb.velocity = flyDir * bulletMoveSpeed;
+            rb.velocity = flyDir * bulletData.moveSpeed;
         
             //超时自动回收
             recycleTimer -= Time.deltaTime;
@@ -52,9 +53,9 @@ namespace D_Project.Item
         //碰撞后回收
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Enemy"))
+            if (other.CompareTag("Enemy") && other.TryGetComponent(out Enemy enemy))
             {
-                PoolManager.Instance.PushObj(other.gameObject);
+                enemy.TakeDamage(bulletData.attackDamage);
             }
             else if (other.CompareTag("Player"))
             {
