@@ -35,12 +35,6 @@ namespace D_Project.Item
         attackTimer = attackCd;
 
         currentHp = enemyData.maxHp;
-
-        SpriteRenderer spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.color = enemyData.color;
-        }
     }
     
     private void Start()
@@ -119,7 +113,7 @@ namespace D_Project.Item
         }
 
         currentHp -= damage;
-        HitFlash.Instance.FlashWhite(gameObject);
+        HitFlash.Instance.FlashColor(gameObject, Color.white, 0.1f, enemyData.color);
         if (currentHp <= 0)
         {
             EnemyDead();
