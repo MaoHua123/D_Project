@@ -119,7 +119,7 @@ namespace D_Project.Item
         }
 
         currentHp -= damage;
-        HitFlash.Instance.FlashWhite(gameObject);
+        HitFlash.Instance.FlashColor(gameObject, Color.white, 0.1f);
         if (currentHp <= 0)
         {
             EnemyDead();

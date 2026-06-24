@@ -90,7 +90,7 @@ namespace D_Project.Player
         }
     
         currentHp -= damage;
-        HitFlash.Instance.FlashGreen(gameObject);
+        HitFlash.Instance.FlashColor(gameObject, Color.green, 0.1f);
         hurtTimer = hurtCd;
         UpdateUI();
     

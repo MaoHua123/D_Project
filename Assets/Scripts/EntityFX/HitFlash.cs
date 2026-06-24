@@ -9,47 +9,21 @@ namespace D_Project.EntityFX
     /// </summary>
     public class HitFlash : BaseManager<HitFlash>
     {
-        [Header("闪白设置")]
-        private Color flashWhite = Color.white;
-        private float whiteDuration = 0.1f;
-
-        [Header("闪红设置")]
-        private Color flashRed = Color.red;
-        private float redDuration = 0.1f;
-        
-        private Color flashGreen = Color.green;
-        private float greenDuration = 0.1f;
-
         private HitFlash()
         {
             
         }
+        
 
         /// <summary>
-        /// 闪白效果
+        /// 闪光效果
         /// </summary>
         /// <param name="obj">目标物体</param>
-        public void FlashWhite(GameObject obj)
+        /// <param name="color">闪光颜色</param>
+        /// <param name="duration">持续时间</param>
+        public void FlashColor(GameObject obj, Color color, float duration)
         {
-            MonoManager.Instance.StartCoroutine(FlashCoroutine(obj, flashWhite, whiteDuration));
-        }
-
-        /// <summary>
-        /// 闪红效果
-        /// </summary>
-        /// <param name="obj">目标物体</param>
-        public void FlashRed(GameObject obj)
-        {
-            MonoManager.Instance.StartCoroutine(FlashCoroutine(obj, flashRed, redDuration));
-        }
-
-        /// <summary>
-        /// 闪绿效果
-        /// </summary>
-        /// <param name="obj">目标物体</param>
-        public void FlashGreen(GameObject obj)
-        {
-            MonoManager.Instance.StartCoroutine(FlashCoroutine(obj, flashGreen, greenDuration));
+            MonoManager.Instance.StartCoroutine(FlashCoroutine(obj, color, duration));
         }
 
         private IEnumerator FlashCoroutine(GameObject obj, Color targetColor, float duriation)
