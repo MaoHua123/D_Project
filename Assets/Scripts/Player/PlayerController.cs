@@ -40,15 +40,6 @@ namespace D_Project.Player
         Debug.Log("GameManager预加载完成");
     }
 
-    private void OnEnable()
-    {
-        SpriteRenderer spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.color = Color.white;
-        }
-    }
-
     private void Start()
     {
         currentHp = maxHp;
@@ -90,7 +81,7 @@ namespace D_Project.Player
         }
     
         currentHp -= damage;
-        HitFlash.Instance.FlashColor(gameObject, Color.green, 0.1f);
+        HitFlash.Instance.FlashColor(gameObject, Color.green, 0.1f, Color.white);
         hurtTimer = hurtCd;
         UpdateUI();
     
